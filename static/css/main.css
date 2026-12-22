@@ -938,15 +938,12 @@ textarea.form-control {
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nav-links a,
+.nav-actions .btn {
+  white-space: nowrap;
 }
 
-@media (max-width: 860px) {
-  .hero-grid, .grid-2, .contact-grid { grid-template-columns: 1fr; }
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-floating-card { left: 12px; bottom: 12px; }
+@media (max-width: 1080px) {
   .nav-links, .nav-actions { display: none; }
   .nav-toggle { display: inline-flex; }
   .navbar.mobile-open .nav-links,
@@ -962,6 +959,17 @@ textarea.form-control {
     height: auto;
     padding: 0.75rem 0;
   }
+}
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .hero-grid, .grid-2, .contact-grid { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-floating-card { left: 12px; bottom: 12px; }
 }
 
 @media (max-width: 580px) {
