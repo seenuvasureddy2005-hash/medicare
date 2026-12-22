@@ -1,0 +1,47 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Departments – Admin – MediCare{% endblock %}
+{% block page_title %}Manage Departments{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar"><input type="text" class="form-control" id="dept-search" placeholder="Search departments..."></div>
+    <button type="button" class="btn btn-primary btn-sm" id="add-dept-btn">+ Add Department</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Name</th><th>Location</th><th>Doctors</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="depts-tbody"><tr><td colspan="6" class="empty-state">Loading departments...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dept-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="dept-modal-title">Add Department</h3>
+      <button type="button" class="modal-close" data-close-modal="dept-modal">&times;</button>
+    </div>
+    <form id="dept-form">
+      <input type="hidden" id="dept-id">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Department Name *</label><input class="form-control" id="dept-name" required></div>
+          <div class="form-group"><label class="form-label">Code *</label><input class="form-control" id="dept-code" required placeholder="CARD"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Floor / Location</label><input class="form-control" id="dept-floor" placeholder="2nd Floor, Block A"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="dept-desc"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="dept-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Department</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initDepartmentsPage());</script>
+{% endblock %}

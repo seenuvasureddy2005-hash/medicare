@@ -1,0 +1,59 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Appointments – Doctor – MediCare{% endblock %}
+{% block page_title %}My Appointments{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <input type="text" class="form-control" id="doc-apt-search" placeholder="Search patient or code...">
+      <select class="form-control" id="doc-apt-status">
+        <option value="">All Statuses</option>
+        <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>Rejected</option>
+      </select>
+      <input type="date" class="form-control" id="doc-apt-date">
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Patient</th><th>Date &amp; Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="doc-apts-tbody"><tr><td colspan="6" class="empty-state">Loading appointments...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Consultation Note / Diagnosis Modal -->
+<div class="modal-backdrop" id="consult-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="consult-title">Add Consultation Note &amp; Diagnosis</h3>
+      <button type="button" class="modal-close" data-close-modal="consult-modal">&times;</button>
+    </div>
+    <form id="consult-form">
+      <input type="hidden" id="c-patient-id">
+      <input type="hidden" id="c-appt-id">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Vitals</label><input class="form-control" id="c-vitals" placeholder="BP: 120/80, HR: 72 bpm, Temp: 98.4°F"></div>
+          <div class="form-group"><label class="form-label">Follow-up Date</label><input class="form-control" id="c-followup" type="date"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Symptoms</label><textarea class="form-control" id="c-symptoms" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Diagnosis *</label><input class="form-control" id="c-diagnosis" required placeholder="Primary clinical diagnosis"></div>
+        <div class="form-group"><label class="form-label">Consultation Notes</label><textarea class="form-control" id="c-notes" rows="3"></textarea></div>
+        <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.88rem;cursor:pointer;">
+          <input type="checkbox" id="c-complete" checked> Mark appointment as Completed
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="consult-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Consultation</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => DoctorUI.initAppointmentsPage());</script>
+{% endblock %}

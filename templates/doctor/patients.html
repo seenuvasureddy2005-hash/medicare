@@ -1,0 +1,36 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Patients – Doctor – MediCare{% endblock %}
+{% block page_title %}Assigned Patients{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar"><input type="text" class="form-control" id="doc-pat-search" placeholder="Search patient name or ID..."></div>
+    <small style="color:var(--text-muted)">Only patients assigned to you are visible.</small>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Patient ID</th><th>Name</th><th>Gender / Blood</th><th>Phone</th><th>Allergies</th><th>Action</th></tr></thead>
+      <tbody id="doc-pats-tbody"><tr><td colspan="6" class="empty-state">Loading patients...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="patient-detail-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="pd-title">Patient Medical History</h3>
+      <button type="button" class="modal-close" data-close-modal="patient-detail-modal">&times;</button>
+    </div>
+    <div class="modal-body" id="pd-body">Loading...</div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline btn-sm" data-close-modal="patient-detail-modal">Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => DoctorUI.initPatientsPage());</script>
+{% endblock %}

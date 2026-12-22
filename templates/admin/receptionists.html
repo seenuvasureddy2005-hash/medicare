@@ -1,0 +1,53 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Receptionists – Admin – MediCare{% endblock %}
+{% block page_title %}Manage Receptionists{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <h3>Front-Desk Staff</h3>
+    <button type="button" class="btn btn-primary btn-sm" id="add-rec-btn">+ Add Receptionist</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Emp Code</th><th>Name</th><th>Email / Phone</th><th>Shift</th><th>Desk</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="recs-tbody"><tr><td colspan="7" class="empty-state">Loading staff...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rec-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="rec-modal-title">Add Receptionist</h3>
+      <button type="button" class="modal-close" data-close-modal="rec-modal">&times;</button>
+    </div>
+    <form id="rec-form">
+      <input type="hidden" id="rec-id">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="rec-name" required></div>
+          <div class="form-group"><label class="form-label">Email *</label><input class="form-control" id="rec-email" type="email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="rec-phone"></div>
+          <div class="form-group" id="rec-pass-group"><label class="form-label">Initial Password</label><input class="form-control" id="rec-password" type="password" value="Staff@123"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Shift</label><input class="form-control" id="rec-shift" value="Morning (8 AM – 4 PM)"></div>
+          <div class="form-group"><label class="form-label">Desk Location</label><input class="form-control" id="rec-desk" value="Main Lobby Desk 1"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="rec-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Staff</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initReceptionistsPage());</script>
+{% endblock %}

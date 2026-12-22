@@ -1,0 +1,22 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Find Doctors – Patient – MediCare{% endblock %}
+{% block page_title %}Find Doctors &amp; Departments{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <input type="text" class="form-control" id="pdoc-search" placeholder="Search doctor or specialization...">
+      <select class="form-control" id="pdoc-dept"><option value="">All Departments</option></select>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="grid-3" id="pdoc-grid"><div class="empty-state" style="grid-column:1/-1;">Loading doctors...</div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => PatientUI.initDoctorsPage());</script>
+{% endblock %}

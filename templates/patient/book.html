@@ -1,0 +1,51 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Book Appointment – Patient – MediCare{% endblock %}
+{% block page_title %}Book an Appointment{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width:780px;">
+  <div class="panel-header"><h3>Schedule Your Consultation</h3></div>
+  <div class="panel-body">
+    <div id="book-alert"></div>
+    <form id="book-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="book-dept">1. Select Department *</label>
+          <select class="form-control" id="book-dept" required><option value="">Choose department...</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="book-doctor">2. Select Doctor *</label>
+          <select class="form-control" id="book-doctor" required><option value="">Choose doctor...</option></select>
+        </div>
+      </div>
+
+      <div id="book-doctor-card" style="display:none;margin-bottom:1.1rem;" class="alert alert-info"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="book-date">3. Select Preferred Date *</label>
+        <input class="form-control" id="book-date" type="date" required style="max-width:260px;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. Pick an Available Time Slot *</label>
+        <input type="hidden" id="book-time" required>
+        <div id="book-slots-container" style="color:var(--text-muted);font-size:0.9rem;">
+          Select a doctor and date to view available slots.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="book-reason">Reason for Visit / Symptoms</label>
+        <textarea class="form-control" id="book-reason" rows="2" placeholder="Briefly describe your symptoms or checkup purpose..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" id="book-submit-btn">Confirm Appointment Request</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => PatientUI.initBookPage());</script>
+{% endblock %}

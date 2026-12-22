@@ -1,0 +1,61 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Manage Patients – Admin – MediCare{% endblock %}
+{% block page_title %}Manage Patients{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <input type="text" class="form-control" id="pat-search" placeholder="Search name, code, email, phone...">
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="add-patient-btn">+ Register Patient</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Patient ID</th><th>Name</th><th>Contact</th><th>Gender / Blood</th><th>Allergies</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="patients-tbody"><tr><td colspan="7" class="empty-state">Loading patients...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="patients-pagination"></div>
+</div>
+
+<div class="modal-backdrop" id="patient-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="patient-modal-title">Register Patient</h3>
+      <button type="button" class="modal-close" data-close-modal="patient-modal">&times;</button>
+    </div>
+    <form id="patient-form">
+      <input type="hidden" id="pat-id">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="pat-name" required></div>
+          <div class="form-group"><label class="form-label">Email *</label><input class="form-control" id="pat-email" type="email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="pat-phone"></div>
+          <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-control" id="pat-dob" type="date"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Gender</label><select class="form-control" id="pat-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="form-group"><label class="form-label">Blood Group</label><select class="form-control" id="pat-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Allergies</label><input class="form-control" id="pat-allergies" placeholder="None"></div>
+          <div class="form-group"><label class="form-label">Chronic Conditions</label><input class="form-control" id="pat-conditions" placeholder="None"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Address</label><input class="form-control" id="pat-address"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="patient-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Patient</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initPatientsPage());</script>
+{% endblock %}

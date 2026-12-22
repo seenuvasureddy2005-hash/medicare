@@ -1,0 +1,38 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Profile – Patient – MediCare{% endblock %}
+{% block page_title %}Manage My Profile{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width:760px;">
+  <div class="panel-header"><h3>Personal &amp; Health Information</h3></div>
+  <div class="panel-body">
+    <div id="pat-profile-meta" class="alert alert-info">Loading...</div>
+    <form id="pat-profile-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="pp-name" required></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="pp-phone"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-control" id="pp-dob" type="date"></div>
+        <div class="form-group"><label class="form-label">Gender</label><select class="form-control" id="pp-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Blood Group</label><select class="form-control" id="pp-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="form-group"><label class="form-label">Emergency Contact Name</label><input class="form-control" id="pp-ec-name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Emergency Contact Phone</label><input class="form-control" id="pp-ec-phone"></div>
+        <div class="form-group"><label class="form-label">Allergies</label><input class="form-control" id="pp-allergies"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Chronic Conditions</label><input class="form-control" id="pp-conditions"></div>
+      <div class="form-group"><label class="form-label">Address</label><textarea class="form-control" id="pp-address" rows="2"></textarea></div>
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => PatientUI.initProfilePage());</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Receptionist Dashboard – MediCare{% endblock %}
+{% block page_title %}Front-Desk Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card"><div><div class="stat-label">Today's Appointments</div><div class="stat-value" id="rec-stat-today">—</div><div class="stat-sub" id="rec-stat-pending">Pending review</div></div><div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Registered Patients</div><div class="stat-value" id="rec-stat-patients">—</div><div class="stat-sub">Total directory</div></div><div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Unpaid Bills</div><div class="stat-value" id="rec-stat-unpaid">—</div><div class="stat-sub">Needs follow-up</div></div><div class="stat-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Collected Today</div><div class="stat-value" id="rec-stat-collected">—</div><div class="stat-sub" id="rec-stat-doctors">Active doctors</div></div><div class="stat-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h3>Today's Appointment Queue</h3>
+    <div class="action-group">
+      <a href="{{ url_for('receptionist.patients_page') }}" class="btn btn-outline btn-sm">Register Patient</a>
+      <a href="{{ url_for('receptionist.appointments_page') }}" class="btn btn-primary btn-sm">Schedule Appointment</a>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Time</th><th>Code</th><th>Patient</th><th>Doctor / Dept</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="rec-today-tbody"><tr><td colspan="6" class="empty-state">Loading schedule...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/receptionist.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => ReceptionistUI.loadDashboard());</script>
+{% endblock %}

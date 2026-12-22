@@ -1,0 +1,42 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Reports & Inquiries – Admin – MediCare{% endblock %}
+{% block page_title %}Reports &amp; Public Inquiries{% endblock %}
+
+{% block content %}
+<div class="grid-2" style="align-items:start;gap:1.25rem;margin-bottom:1.25rem;">
+  <div class="panel">
+    <div class="panel-header"><h3>Appointments by Department</h3></div>
+    <div class="panel-body" id="report-depts">Loading...</div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><h3>Revenue by Payment Method</h3></div>
+    <div class="panel-body" id="report-payments">Loading...</div>
+  </div>
+</div>
+
+<div class="grid-2" style="align-items:start;gap:1.25rem;margin-bottom:1.25rem;">
+  <div class="panel">
+    <div class="panel-header"><h3>7-Day Appointment Volume</h3></div>
+    <div class="panel-body" id="report-daily">Loading...</div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><h3>Billing Status Summary</h3></div>
+    <div class="panel-body" id="report-bills">Loading...</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header"><h3>Contact Us Inquiries</h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Sender</th><th>Subject</th><th>Message</th><th>Received</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="inquiries-tbody"><tr><td colspan="6" class="empty-state">Loading inquiries...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initReportsPage());</script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Prescriptions – Doctor – MediCare{% endblock %}
+{% block page_title %}Create &amp; View Prescriptions{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <h3>Issued Prescriptions</h3>
+    <button type="button" class="btn btn-primary btn-sm" id="new-rx-btn">+ Create Prescription</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Rx Code</th><th>Patient</th><th>Issued</th><th>Medicines</th><th>Instructions</th></tr></thead>
+      <tbody id="rx-tbody"><tr><td colspan="5" class="empty-state">Loading prescriptions...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rx-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><h3>New Prescription</h3><button type="button" class="modal-close" data-close-modal="rx-modal">&times;</button></div>
+    <form id="rx-form">
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label">Select Assigned Patient *</label><select class="form-control" id="rx-patient" required></select></div>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <label class="form-label" style="margin:0;">Prescribed Medicines *</label>
+            <button type="button" class="btn btn-outline btn-sm" id="add-rx-row">+ Add Medicine</button>
+          </div>
+          <div id="rx-items-container"></div>
+        </div>
+        <div class="form-group"><label class="form-label">General Instructions</label><textarea class="form-control" id="rx-instructions" rows="2" placeholder="Rest, hydration, follow-up advice..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="rx-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Issue Prescription</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => DoctorUI.initPrescriptionsPage());</script>
+{% endblock %}

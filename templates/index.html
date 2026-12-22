@@ -1,0 +1,308 @@
+{% extends "base_public.html" %}
+{% block title %}MediCare – Smart Hospital Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Smart Digital Healthcare Platform</span>
+      <h1>Modern Healthcare, <span>Compassionate Care</span> When You Need It.</h1>
+      <p class="hero-subtitle">
+        Book verified specialists online, access your prescriptions and medical records securely, and manage hospital care effortlessly at MediCare Multispecialty Hospital.
+      </p>
+      <div class="hero-cta">
+        <a href="{{ url_for('patient.book_page') }}" class="btn btn-primary btn-lg">Book Appointment</a>
+        <a href="#doctors" class="btn btn-outline btn-lg">Find a Doctor</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>{{ departments|length }}+</strong>
+          <span>Medical Departments</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ doctors|length }}+</strong>
+          <span>Specialist Doctors</span>
+        </div>
+        <div class="hero-stat">
+          <strong>24/7</strong>
+          <span>Emergency Care</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-image-card">
+        <img src="{{ url_for('static', filename='images/hero-hospital.jpg') }}" alt="MediCare senior doctor consulting with a patient">
+      </div>
+      <div class="hero-floating-card">
+        <div class="hero-floating-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <strong>Instant Slot Confirmation</strong>
+          <small>Zero double booking guarantee</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="section" id="about">
+  <div class="container grid-2">
+    <div class="about-img">
+      <img src="{{ url_for('static', filename='images/about-team.jpg') }}" alt="MediCare medical specialist team">
+    </div>
+    <div>
+      <span class="section-tag" style="color:var(--brand);font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">About MediCare</span>
+      <h2 style="font-size:2rem;color:var(--brand-navy);margin-top:0.4rem;">Connected Clinical Care Powered by Smart Systems</h2>
+      <p>
+        MediCare Multispecialty Hospital brings together experienced physicians, modern diagnostics, and unified digital workflows so patients spend less time waiting in queues and more time receiving attentive care.
+      </p>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Real-time doctor availability &amp; conflict-free appointment slots
+        </li>
+        <li>
+          <span class="feature-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Role-based private portals for Patients, Doctors, Staff &amp; Admins
+        </li>
+        <li>
+          <span class="feature-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Digital medical histories, structured e-prescriptions &amp; transparent billing
+        </li>
+      </ul>
+      <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary">Create Patient Account</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Departments -->
+<section class="section section-alt" id="departments">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Centers of Excellence</span>
+      <h2>Our Medical Departments</h2>
+      <p>Specialized outpatient and inpatient departments led by board-certified doctors using modern diagnostic equipment.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for dept in departments %}
+        <div class="card">
+          <div class="icon-box {% if loop.index is even %}teal{% endif %}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3>{{ dept.name }}</h3>
+          <p style="font-size:0.9rem;">{{ dept.description or 'Comprehensive specialist diagnosis and patient care.' }}</p>
+          <div class="dept-meta">
+            <span>{{ dept.floor_location or 'Main Block' }}</span>
+            <a href="#doctors" data-filter-dept="{{ dept.id }}" style="font-weight:600;">View Doctors →</a>
+          </div>
+        </div>
+      {% else %}
+        <div class="empty-state" style="grid-column:1/-1;"><p>Departments will appear here once initialized.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured Doctors -->
+<section class="section" id="doctors">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Medical Team</span>
+      <h2>Meet Our Specialist Doctors</h2>
+      <p>Search by name or filter by department to find the right physician and check available consultation hours.</p>
+    </div>
+
+    <div class="doctor-filter-bar">
+      <input type="text" id="public-doctor-search" placeholder="Search doctor or specialization...">
+      <select id="public-dept-filter">
+        <option value="">All Departments</option>
+        {% for dept in departments %}
+          <option value="{{ dept.id }}">{{ dept.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="grid-4" id="public-doctors-grid">
+      {% for doc in doctors %}
+        <div class="card doctor-card">
+          <div class="doctor-avatar">{{ doc.user.full_name.replace('Dr. ', '')[:2]|upper }}</div>
+          <span class="doctor-dept-pill">{{ doc.department.name }}</span>
+          <h3>{{ doc.user.full_name }}</h3>
+          <p style="font-size:0.88rem;margin-bottom:0.4rem;">{{ doc.specialization }}</p>
+          <ul class="doctor-info-list">
+            <li><strong>Qualification:</strong> {{ doc.qualification }}</li>
+            <li><strong>Experience:</strong> {{ doc.experience_years }} years</li>
+            <li><strong>Consultation Fee:</strong> ₹{{ "%.0f"|format(doc.consultation_fee) }}</li>
+            <li><strong>Schedule:</strong> {{ doc.available_days }} ({{ doc.start_time }}–{{ doc.end_time }})</li>
+          </ul>
+          <a href="{{ url_for('patient.book_page', doctor_id=doc.id) }}" class="btn btn-outline btn-sm">Book Appointment</a>
+        </div>
+      {% else %}
+        <div class="empty-state" style="grid-column:1/-1;"><p>Doctors directory is currently being updated.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Hospital Services -->
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What We Offer</span>
+      <h2>Comprehensive Hospital Services</h2>
+      <p>End-to-end care designed for convenience, safety, and transparent communication.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Online Appointments</h3>
+        <p>Pick your preferred department, doctor, date, and open time slot with real-time double-booking prevention.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box teal"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Digital Medical Records</h3>
+        <p>Authorized doctors record diagnoses, vitals, and consultation notes linked safely to each patient profile.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div>
+        <h3>E-Prescriptions &amp; Pharmacy</h3>
+        <p>Structured prescriptions listing medicine strengths, dosage, frequency, and duration accessible anytime.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box teal"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>Transparent Billing</h3>
+        <p>Itemized invoices for consultations, labs, and medicines with full payment receipt history.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Diagnostics &amp; Labs</h3>
+        <p>Modern cardiac, neurological, radiology, and pathology diagnostic workflows coordinated with your doctor.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box teal"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Emergency &amp; Triage</h3>
+        <p>Round-the-clock emergency response desk supported by experienced frontline staff and specialists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why Choose Us</span>
+      <h2>Built for Trust, Privacy &amp; Speed</h2>
+      <p>Every workflow in MediCare is engineered around patient safety, data protection, and seamless coordination.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="text-align:center;">
+        <h3 style="font-size:2rem;color:var(--brand);">100%</h3>
+        <strong>Role-Based Privacy</strong>
+        <p style="font-size:0.86rem;margin-top:0.35rem;">Strict access isolation protects every patient record from unauthorized views.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h3 style="font-size:2rem;color:var(--teal);">0</h3>
+        <strong>Double Bookings</strong>
+        <p style="font-size:0.86rem;margin-top:0.35rem;">Database-enforced slot locking guarantees exclusive consultation times.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h3 style="font-size:2rem;color:var(--brand);">4</h3>
+        <strong>Dedicated Portals</strong>
+        <p style="font-size:0.86rem;margin-top:0.35rem;">Tailored workspaces for Patients, Doctors, Receptionists, and Administrators.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h3 style="font-size:2rem;color:var(--teal);">24/7</h3>
+        <strong>Portal Access</strong>
+        <p style="font-size:0.86rem;margin-top:0.35rem;">Review upcoming visits, prescriptions, and billing statements anytime online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Us -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Get In Touch</span>
+      <h2>Contact MediCare Hospital</h2>
+      <p>Have a question about departments, health checkups, or appointments? Send our team a message.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="margin-bottom:1.25rem;color:var(--brand-navy);">Hospital Information</h3>
+        <div class="contact-card-item">
+          <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Address</strong>
+            <p style="margin:0;font-size:0.9rem;">{{ config.HOSPITAL_ADDRESS }}</p>
+          </div>
+        </div>
+        <div class="contact-card-item">
+          <div class="icon-box teal" style="margin:0;width:44px;height:44px;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <strong>Phone &amp; Emergency</strong>
+            <p style="margin:0;font-size:0.9rem;">Helpdesk: {{ config.HOSPITAL_PHONE }}<br>Emergency (24/7): {{ config.HOSPITAL_EMERGENCY }}</p>
+          </div>
+        </div>
+        <div class="contact-card-item">
+          <div class="icon-box" style="margin:0;width:44px;height:44px;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </div>
+          <div>
+            <strong>Email &amp; Hours</strong>
+            <p style="margin:0;font-size:0.9rem;">{{ config.HOSPITAL_EMAIL }}<br>OPD: Mon – Sat, 9:00 AM – 5:30 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:1.1rem;color:var(--brand-navy);">Send Us a Message</h3>
+        <div id="contact-status"></div>
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c-name">Full Name *</label>
+              <input class="form-control" id="c-name" name="full_name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address *</label>
+              <input class="form-control" id="c-email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c-phone">Phone Number</label>
+              <input class="form-control" id="c-phone" name="phone" placeholder="+91 98450 00000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Subject *</label>
+              <input class="form-control" id="c-subject" name="subject" required placeholder="How can we help?">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-msg">Message *</label>
+            <textarea class="form-control" id="c-msg" name="message" required placeholder="Write your inquiry here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/public.js') }}"></script>
+{% endblock %}

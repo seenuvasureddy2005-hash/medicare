@@ -1,0 +1,28 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Appointments – Patient – MediCare{% endblock %}
+{% block page_title %}My Appointments &amp; History{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <select class="form-control" id="papt-status">
+        <option value="">All Statuses</option>
+        <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>Rejected</option>
+      </select>
+    </div>
+    <a href="{{ url_for('patient.book_page') }}" class="btn btn-primary btn-sm">+ Book Appointment</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Doctor / Dept</th><th>Date &amp; Time</th><th>Reason</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="papt-tbody"><tr><td colspan="7" class="empty-state">Loading appointments...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => PatientUI.initAppointmentsPage());</script>
+{% endblock %}

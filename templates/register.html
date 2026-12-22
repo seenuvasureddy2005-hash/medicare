@@ -1,0 +1,111 @@
+{% extends "base_public.html" %}
+{% block title %}Patient Registration – MediCare Hospital{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card wide">
+    <span class="doctor-dept-pill">Patient Onboarding</span>
+    <h1>Create Your Patient Account</h1>
+    <p style="font-size:0.92rem;margin-bottom:1.35rem;">Register once to book appointments, track medical records, and view prescriptions online.</p>
+
+    <div id="register-alert"></div>
+
+    <form id="register-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name *</label>
+          <input class="form-control" id="reg-name" name="full_name" required placeholder="e.g., Rohan Kulkarni">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address *</label>
+          <input class="form-control" id="reg-email" name="email" type="email" required placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-phone">Phone Number *</label>
+          <input class="form-control" id="reg-phone" name="phone" required placeholder="+91 98450 00000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password * (min 6 chars)</label>
+          <input class="form-control" id="reg-password" name="password" type="password" required minlength="6" placeholder="Create a strong password">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-dob">Date of Birth</label>
+          <input class="form-control" id="reg-dob" name="date_of_birth" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-gender">Gender</label>
+          <select class="form-control" id="reg-gender" name="gender">
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-blood">Blood Group</label>
+          <select class="form-control" id="reg-blood" name="blood_group">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-ec">Emergency Contact Name</label>
+          <input class="form-control" id="reg-ec" name="emergency_contact_name" placeholder="Family member or guardian">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-address">Address</label>
+        <input class="form-control" id="reg-address" name="address" placeholder="Residential address">
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:0.78rem;">Register &amp; Go to Dashboard</button>
+    </form>
+
+    <p style="text-align:center;font-size:0.88rem;margin:1.15rem 0 0;">
+      Already have an account? <a href="{{ url_for('auth.login_page') }}" style="font-weight:600;">Sign in here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('register-form');
+  const alertBox = document.getElementById('register-alert');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox.innerHTML = '';
+    const payload = {
+      full_name: form.full_name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      password: form.password.value,
+      date_of_birth: form.date_of_birth.value || null,
+      gender: form.gender.value,
+      blood_group: form.blood_group.value,
+      emergency_contact_name: form.emergency_contact_name.value.trim(),
+      address: form.address.value.trim(),
+    };
+    try {
+      const data = await MediCare.api('/api/auth/register', { method: 'POST', body: payload });
+      MediCare.toast(data.message, 'success');
+      window.location.href = data.redirect_url;
+    } catch (err) {
+      alertBox.innerHTML = `<div class="alert alert-error">${MediCare.escapeHtml(err.message)}</div>`;
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Doctor Dashboard – MediCare{% endblock %}
+{% block page_title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card"><div><div class="stat-label">Today's Appointments</div><div class="stat-value" id="doc-stat-today">—</div><div class="stat-sub">Scheduled today</div></div><div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Upcoming Visits</div><div class="stat-value" id="doc-stat-upcoming">—</div><div class="stat-sub" id="doc-stat-pending">Pending review</div></div><div class="stat-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Assigned Patients</div><div class="stat-value" id="doc-stat-patients">—</div><div class="stat-sub">Authorized access</div></div><div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div>
+  <div class="stat-card"><div><div class="stat-label">Completed Consults</div><div class="stat-value" id="doc-stat-completed">—</div><div class="stat-sub" id="doc-stat-rx">Prescriptions</div></div><div class="stat-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h3>Today's Appointments</h3>
+    <a href="{{ url_for('doctor.appointments_page') }}" class="btn btn-outline btn-sm">All Appointments</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Time</th><th>Code</th><th>Patient</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="doc-today-tbody"><tr><td colspan="6" class="empty-state">Loading schedule...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header"><h3>Upcoming Appointments</h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Date &amp; Time</th><th>Code</th><th>Patient</th><th>Reason</th><th>Status</th></tr></thead>
+      <tbody id="doc-upcoming-tbody"><tr><td colspan="5" class="empty-state">Loading upcoming visits...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => DoctorUI.loadDashboard());</script>
+{% endblock %}

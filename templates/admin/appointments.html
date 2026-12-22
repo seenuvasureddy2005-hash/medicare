@@ -1,0 +1,30 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Appointments – Admin – MediCare{% endblock %}
+{% block page_title %}All Appointments{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <input type="text" class="form-control" id="apt-search" placeholder="Search code, patient, doctor...">
+      <select class="form-control" id="apt-status-filter">
+        <option value="">All Statuses</option>
+        <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>Rejected</option>
+      </select>
+      <input type="date" class="form-control" id="apt-date-filter">
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Patient</th><th>Doctor / Dept</th><th>Date &amp; Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="appts-tbody"><tr><td colspan="7" class="empty-state">Loading appointments...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="appts-pagination"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initAppointmentsPage());</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base_public.html" %}
+{% block title %}Login – MediCare Hospital{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <span class="doctor-dept-pill">Secure Role-Based Access</span>
+    <h1>Sign in to MediCare</h1>
+    <p style="font-size:0.92rem;margin-bottom:1.35rem;">Access your Patient, Doctor, Receptionist, or Admin portal.</p>
+
+    <div id="login-alert"></div>
+
+    <form id="login-form">
+      <input type="hidden" id="next-url" value="{{ next_url }}">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <input class="form-control" id="login-email" name="email" type="email" required placeholder="name@medicare.local" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-control" id="login-password" name="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;font-size:0.86rem;">
+        <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--text-secondary);">
+          <input type="checkbox" id="login-remember"> Remember me
+        </label>
+        <a href="{{ url_for('auth.register_page') }}">New patient? Register</a>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:0.78rem;">Sign In</button>
+    </form>
+
+    <div class="demo-creds-box">
+      <strong>Demo Accounts (Academic Simulation — click to autofill):</strong>
+      <div style="color:var(--text-muted);font-size:0.78rem;">Please change initial passwords in shared or production environments.</div>
+      <div class="demo-pill-row">
+        <button type="button" class="demo-pill" data-email="admin@medicare.local" data-pass="Admin@123">Admin</button>
+        <button type="button" class="demo-pill" data-email="dr.ananya@medicare.local" data-pass="Doctor@123">Doctor</button>
+        <button type="button" class="demo-pill" data-email="reception@medicare.local" data-pass="Staff@123">Receptionist</button>
+        <button type="button" class="demo-pill" data-email="aarav.patel@medicare.local" data-pass="Patient@123">Patient</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.demo-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('login-email').value = btn.dataset.email;
+      document.getElementById('login-password').value = btn.dataset.pass;
+    });
+  });
+
+  const form = document.getElementById('login-form');
+  const alertBox = document.getElementById('login-alert');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox.innerHTML = '';
+    try {
+      const data = await MediCare.api('/api/auth/login', {
+        method: 'POST',
+        body: {
+          email: document.getElementById('login-email').value.trim(),
+          password: document.getElementById('login-password').value,
+          remember: document.getElementById('login-remember').checked,
+          next: document.getElementById('next-url').value,
+        },
+      });
+      MediCare.toast(data.message, 'success');
+      window.location.href = data.redirect_url;
+    } catch (err) {
+      alertBox.innerHTML = `<div class="alert alert-error">${MediCare.escapeHtml(err.message)}</div>`;
+    }
+  });
+});
+</script>
+{% endblock %}

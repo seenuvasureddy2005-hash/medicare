@@ -1,0 +1,30 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Bills & Payments – Patient – MediCare{% endblock %}
+{% block page_title %}My Bills &amp; Payment History{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header"><h3>Invoices</h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Invoice</th><th>Issued</th><th>Consult</th><th>Meds / Lab</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+      <tbody id="pbill-tbody"><tr><td colspan="8" class="empty-state">Loading bills...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header"><h3>Payment History</h3></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Receipt</th><th>Invoice</th><th>Method</th><th>Amount</th><th>Date</th></tr></thead>
+      <tbody id="ppay-tbody"><tr><td colspan="5" class="empty-state">Loading payments...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/patient.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => PatientUI.initBillsPage());</script>
+{% endblock %}

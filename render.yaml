@@ -1,0 +1,28 @@
+# Render Blueprint for MediCare – Smart Hospital Management System
+# Note on Render Free Plan:
+# - Web service spins down after 15 minutes of inactivity (free tier).
+# - For a database that does NOT expire after 30 days, set DATABASE_URL to a
+#   permanent free PostgreSQL URL from Neon (https://neon.tech) or Supabase
+#   (https://supabase.com) instead of Render's 30-day free Postgres add-on.
+
+services:
+  - type: web
+    name: medicare-hospital
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false

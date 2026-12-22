@@ -1,0 +1,15 @@
+{% extends "base_public.html" %}
+{% block title %}Access Denied (403) – MediCare{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card" style="text-align:center;">
+    <h1 style="font-size:3rem;color:var(--danger);">403</h1>
+    <h2>Access Restricted</h2>
+    <p>{{ message or "You do not have permission to view this page with your current role." }}</p>
+    <div style="display:flex;gap:0.7rem;justify-content:center;margin-top:1.25rem;">
+      <a href="{{ url_for('public.index') }}" class="btn btn-outline">Go Home</a>
+      <a href="{{ url_for('auth.login_page') }}" class="btn btn-primary">Sign In</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

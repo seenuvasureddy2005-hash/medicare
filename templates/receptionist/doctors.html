@@ -1,0 +1,23 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Doctor Availability – Receptionist – MediCare{% endblock %}
+{% block page_title %}Check Doctor Availability{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <select class="form-control" id="rd-doctor"></select>
+      <input type="date" class="form-control" id="rd-date">
+    </div>
+  </div>
+  <div class="panel-body">
+    <div id="rd-meta" class="alert alert-info" style="display:none;"></div>
+    <div id="rd-slots">Select a doctor and date to inspect open and booked slots.</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/receptionist.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => ReceptionistUI.initDoctorsPage());</script>
+{% endblock %}

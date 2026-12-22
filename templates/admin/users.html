@@ -1,0 +1,32 @@
+{% extends "base_dashboard.html" %}
+{% block title %}User Accounts – Admin – MediCare{% endblock %}
+{% block page_title %}Manage User Accounts{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div class="toolbar">
+      <input type="text" class="form-control" id="user-search" placeholder="Search name, email, phone...">
+      <select class="form-control" id="user-role-filter">
+        <option value="">All Roles</option>
+        <option value="admin">Admin</option>
+        <option value="doctor">Doctor</option>
+        <option value="receptionist">Receptionist</option>
+        <option value="patient">Patient</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Last Login</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="users-tbody"><tr><td colspan="7" class="empty-state">Loading users...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="users-pagination"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => AdminUI.initUsersPage());</script>
+{% endblock %}

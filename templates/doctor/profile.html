@@ -1,0 +1,30 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Profile – Doctor – MediCare{% endblock %}
+{% block page_title %}Doctor Profile &amp; Availability{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width:760px;">
+  <div class="panel-header"><h3>Professional Details</h3></div>
+  <div class="panel-body">
+    <div id="doc-profile-meta" class="alert alert-info">Loading profile...</div>
+    <form id="doc-profile-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="dp-phone"></div>
+        <div class="form-group"><label class="form-label">Room Number</label><input class="form-control" id="dp-room"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Available Days (CSV)</label><input class="form-control" id="dp-days" placeholder="Mon,Tue,Wed,Thu,Fri"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Start Time</label><input class="form-control" id="dp-start" type="time"></div>
+        <div class="form-group"><label class="form-label">End Time</label><input class="form-control" id="dp-end" type="time"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Bio / Clinical Focus</label><textarea class="form-control" id="dp-bio" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+<script>document.addEventListener('DOMContentLoaded', () => DoctorUI.initProfilePage());</script>
+{% endblock %}
