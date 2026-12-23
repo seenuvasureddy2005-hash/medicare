@@ -119,6 +119,8 @@ EOF
 
 ln -sf /etc/nginx/sites-available/medicare /etc/nginx/sites-enabled/medicare
 rm -f /etc/nginx/sites-enabled/default
+chmod o+x "${APP_DIR}"
+chmod -R a+rX "${APP_DIR}/static"
 nginx -t
 systemctl enable --now nginx
 systemctl restart nginx
@@ -127,6 +129,14 @@ systemctl restart nginx
 if command -v ufw >/dev/null 2>&1; then
   ufw allow OpenSSH || true
   ufw allow 'Nginx Full' || true
+fi
+# Oracle Cloud Ubuntu images include a default iptables REJECT rule that blocks 80/443
+if command -v iptables >/dev/null 2>&1; then
+  iptables -C INPUT -p tcp --dport 80 -j ACCEPT 2>/dev/null || iptables -I INPUT 6 -p tcp --dport 80 -m state --state NEW -j ACCEPT || true
+  iptables -C INPUT -p tcp --dport 443 -j ACCEPT 2>/dev/null || iptables -I INPUT 6 -p tcp --dport 443 -m state --state NEW -j ACCEPT || true
+  if command -v netfilter-persistent >/dev/null 2>&1; then
+    netfilter-persistent save || true
+  fi
 fi
 
 PUBLIC_IP="$(curl -fsS --max-time 5 https://api.ipify.org || echo 'YOUR_VM_PUBLIC_IP')"
